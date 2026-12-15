@@ -1,0 +1,44 @@
+{% extends 'index.html.j2' %}
+{% block html_head_js %}{% endblock %}
+{% block html_head_js_mathjax %}{% endblock %}
+{% block html_head_js_mermaidjs %}{% endblock %}
+{% block jupyter_widgets %}{% endblock %}
+{% block html_head_css %}
+<style>
+  :root {
+    --jp-ui-font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --jp-content-font-family: var(--jp-ui-font-family);
+    --jp-content-font-size1: 15px;
+    --jp-content-line-height: 1.65;
+  }
+  body.jp-Notebook { margin: 0; background: #f3f6f8; }
+  main { max-width: 1080px; margin: 0 auto; padding: 25px min(4vw, 46px) 65px; background: #fff; }
+  .jp-RenderedHTMLCommon h1, .jp-RenderedHTMLCommon h2 { color: #163b50; letter-spacing: -.025em; }
+  .jp-RenderedHTMLCommon h1 { font-size: clamp(1.85rem, 4vw, 2.55rem); line-height: 1.2; }
+  .jp-RenderedHTMLCommon h2 { border-top: 2px solid #dce9ed; padding-top: 1.25rem; }
+  .jp-RenderedHTMLCommon h3 { color: #245369; }
+  .jp-RenderedHTMLCommon p, .jp-RenderedHTMLCommon li { word-break: keep-all; overflow-wrap: anywhere; }
+  .jp-RenderedHTMLCommon caption { text-align: left; color: #245369; font-weight: 700; padding: 6px 0; }
+  .jp-RenderedHTMLCommon table { border-collapse: collapse; margin-left: 0; width: max-content; max-width: 100%; }
+  .jp-RenderedHTMLCommon table th { background-color: #e3eef2; color: #17384a; font-weight: 700; }
+  .jp-RenderedHTMLCommon table td, .jp-RenderedHTMLCommon table th { text-align: left; padding: 7px 10px; }
+  .jp-RenderedHTMLCommon table tr:nth-child(even) { background: #f5f8fa; }
+  .jp-OutputArea-output img { height: auto; max-width: 100%; }
+  a { color: #006f65; }
+  @media (max-width: 650px) {
+    .jp-RenderedHTMLCommon table td, .jp-RenderedHTMLCommon table th { padding: 5px 7px; }
+  }
+  @media print {
+    body.jp-Notebook { background: #fff; }
+    main { padding: 0; max-width: none; }
+    .jp-RenderedImage, tr { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+  }
+</style>
+{% endblock %}
+{% block data_png scoped %}
+<div class="jp-RenderedImage jp-OutputArea-output">
+  <img src="data:image/png;base64,{{ output.data['image/png'] | escape_html }}"
+       alt="{{ cell.metadata.get('alt', '색과 수치의 의미는 앞뒤 표와 설명 참조') | e }}">
+</div>
+{% endblock data_png %}

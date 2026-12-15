@@ -1,0 +1,5 @@
+ipykernel==7.3.0
+ipython==8.39.0
+matplotlib==3.10.9
+nbconvert==7.17.2
+numpy==2.2.6

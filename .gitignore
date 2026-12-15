@@ -1,0 +1,12 @@
+.DS_Store
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+.env
+.env.*
+/.agents/
+/.aws/
+/.codex/
+/coauthor-v1.0/
+/CoAuthor - Metadata & Survey.xlsx
