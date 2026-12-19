@@ -1,40 +1,45 @@
-# CoAuthor Study 1 · AI 토큰 맥싱과 글쓰기 시간
+# 글의 초반부터 AI를 쓰면 내 글 같지 않을까?
 
-CoAuthor의 영문 창작·논증 1,445세션을 재생해 AI 요청, 후보 표시, 직접 작성 복귀, 최종 원고와 사후 수정의 관계를 분석했다. 논증의 높은 디코딩 설정에서는 AI 단어가 더 많이 남았으나 세션 전체 순 WPM의 차이는 불확실했다. 이 연구의 디코딩 비교는 관찰 대비다.
+**1,445편의 실제 글쓰기 기록에서 전체 AI 분량이 비슷한 글끼리 비교하니, 초반에 AI를 쓴 정도와 글의 주인의식 사이에는 뚜렷한 차이가 없었습니다.**
 
-## 읽기
+## 핵심 결과
 
-- [실행 결과가 포함된 설명형 노트북](experiment_6/study1_narrative.ipynb)은 실제 Tab 요청 한 건에서 시작해 시간 회계, 네 요인 분해, Study 2 표본 크기 계산으로 이어진다.
-- [공유용 HTML](experiment_6/study1_narrative.html)은 내려받아 브라우저에서 열 수 있다. 그래프는 파일 안에 들어 있다.
-- [지연 IV 검토](experiment_6/latency_identification_analysis.md), [토큰 맥싱 시간 회계](experiment_6/token_maxxing_analysis.md), [확장 수정 분석과 Study 2 설계](experiment_6/token_maxxing_followup_analysis.md)에 상세한 정의와 추정치가 있다.
+| 비교 | 추정치 [신뢰구간] |
+|---|---:|
+| 도입부 AI 비중 +10%p와 주인의식의 단순 비교 | −0.108점 [−0.183, −0.032] |
+| 전체 AI 비중의 비선형 관계를 반영한 비교 | +0.006점 [−0.060, +0.073] |
+| 같은 작성자·과제를 비교한 최종 조정 모형 | **−0.019점 [−0.080, +0.043]** |
+| 실제 초반 수락 후 분당 AI 호출의 차이 | **−0.065회 [−0.232, +0.102]** |
 
-## 재현
+표의 구간은 작성자·프롬프트 이원 군집 95% 신뢰구간입니다. 초반 수락은 작성 중 원고가 최종 길이의 20%에 처음 도달하기 전에 AI 제안을 수락한 경우입니다.
 
-Python 3.10 환경에서 재현했다. [CoAuthor 공식 사이트](https://coauthor.stanford.edu/)에서 Writing Sessions와 메타데이터·설문 워크북을 내려받아 저장소 루트에 아래 이름으로 배치한다.
+![전체 AI 비중을 고려하기 전후의 주인의식 계수와 95% 신뢰구간](figures/ownership_coefficients.png)
 
-```text
-coauthor/
-├── coauthor-v1.0/                        # 원시 JSONL 세션
-├── CoAuthor - Metadata & Survey.xlsx     # 메타데이터와 설문
-└── experiment_6/                        # 노트북, 분석 코드와 집계 결과
-```
+*전체 AI 비중을 반영하는 단계에서 주인의식 차이가 거의 0으로 줄었습니다.*
 
-Jupyter에서 노트북을 열어 **Restart & Run All**을 실행하거나, 저장소 루트에서 다음 명령으로 실행 결과를 재생할 수 있다. 노트북은 기존 집계 JSON의 핵심 수치 18개를 원시 로그에서 재계산해 검증한다.
+![왼쪽은 주인의식의 90% 구간과 동등성 한계, 오른쪽은 실제 초반 수락 이후 분당 호출 차이와 95% 구간](figures/tost_gateway.png)
+
+*최종 주인의식 추정치의 90% 구간 **[−0.069, +0.032]**는 사후 동등성 점검에 사용한 **±0.25점** 범위 안에 들어왔습니다. 실제 초반 수락 뒤 추가 호출이 늘어나는지는 불확실했습니다.*
+
+## 글쓰기 도구에 주는 함의
+
+주인의식을 지키기 위해 첫 문장부터 AI를 잠가야 한다는 근거는 이 기록에서 나오지 않았습니다. 사용 시점의 차이로 보였던 연관은 **글 전체에 AI 분량이 얼마나 남았는지**를 고려했을 때 크게 줄었습니다. 초반 AI 개방이 실제로 주인의식이나 글쓰기 시작에 미치는 영향은 아래 무작위 실험에서 확인합니다.
+
+## 후속 온라인 RCT
+
+- **조건** · 시작부터 AI 개방과 첫 직접 작성 40단어까지 잠금을 1:1로 무작위 배정합니다.
+- **표본** · 0.40점 차이를 80% 검정력으로 검출하도록, 결과 결측 10%를 반영해 총 **452명**을 모집하는 설계입니다.
+- **주 결과** · 글을 쓴 직후의 주인의식(1–7점)을 원래 배정된 조건에 따라 비교합니다.
+
+## 노트북과 재현
+
+[실행 결과가 저장된 설명형 노트북](early_ai_analysis.ipynb)에 분석 코드, 결과표, 그래프, TOST와 RCT 사전등록 명세서를 담았습니다. GitHub에서 실행 없이 바로 읽을 수 있습니다.
+
+다시 실행하려면 [CoAuthor 공식 배포처](https://coauthor.stanford.edu/)에서 원시 세션과 설문·메타데이터를 받아 저장소 루트에 각각 `coauthor-v1.0/`, `CoAuthor - Metadata & Survey.xlsx`로 배치하세요. Python 3.10 이상 환경에서 다음 명령으로 Jupyter를 열고 노트북 메뉴의 **Restart Kernel and Run All Cells**를 실행하면 됩니다.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r experiment_6/requirements-study1.txt
-OPENBLAS_NUM_THREADS=1 jupyter nbconvert --to notebook --execute --inplace \
-  --ExecutePreprocessor.timeout=900 experiment_6/study1_narrative.ipynb
+python -m pip install numpy matplotlib jupyterlab ipykernel
+jupyter lab early_ai_analysis.ipynb
 ```
 
-저장된 출력으로 공유용 HTML을 다시 만들려면 다음 명령을 실행한다.
-
-```bash
-jupyter nbconvert --to html --no-input --template lab \
-  --template-file=experiment_6/study1_export.html.j2 \
-  --HTMLExporter.language_code=ko experiment_6/study1_narrative.ipynb
-```
-
-원시 로그와 설문 워크북은 공식 배포 경로에서 별도로 받는다. 저장소에는 분석 스크립트와 집계값, 실행된 노트북, 정적 HTML을 담았다.
+노트북은 원시 로그에서 핵심 수치를 계산해 기존 결과와 대조하고 `figures/`의 그림 두 장을 재생성합니다.
